@@ -79,13 +79,13 @@ class TestController {
   }
 }
 
-describe("Spring Boot Features", () => {
+describe("Framework features", () => {
   const app = new BootApplication({
     controllers: [TestController],
     providers: [ConfigService, GlobalExceptionHandler],
     config: {
       app: {
-        name: "SpringApp"
+        name: "DemoApp"
       },
       greeting: "Hello",
       apiPrefix: "api"
@@ -94,7 +94,7 @@ describe("Spring Boot Features", () => {
 
   it("should inject configuration via @Value in constructor", () => {
     const controller = (app as any)._resolver.resolve(TestController);
-    expect(controller.configService.name).toBe("SpringApp");
+    expect(controller.configService.name).toBe("DemoApp");
   });
 
   it("should inject configuration via @Value in method", async () => {
@@ -111,7 +111,7 @@ describe("Spring Boot Features", () => {
     const response: any = await app.doGet(event);
     const rawContent = response.getContent();
     const content = JSON.parse(rawContent);
-    expect(content.message).toBe("Hello from SpringApp");
+    expect(content.message).toBe("Hello from DemoApp");
   });
 
   it("should handle multiple methods in @RequestMapping", async () => {

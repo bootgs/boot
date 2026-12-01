@@ -5,8 +5,6 @@ keywords:
   - "Google Apps Script framework"
   - "Boot.gs"
   - "bootgs"
-  - "NestJS Google Apps Script"
-  - "Spring Boot Apps Script"
   - "TypeScript Google Apps Script"
   - "Google Workspace enterprise architecture"
   - "Dependency Injection Google Apps Script"
