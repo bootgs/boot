@@ -8,6 +8,11 @@ marks are trademarks of Google LLC.
 **Boot.gs** is an independent open-source project. It is **not** affiliated with, endorsed by or sponsored by
 Google LLC. References to Google products describe compatibility only.
 
+**Spring** and **Spring Boot** are trademarks of Broadcom Inc. **NestJS** is a trademark of its respective owner.
+Boot.gs is not affiliated with, endorsed by or sponsored by them. Boot.gs borrows ideas and API naming conventions
+from these frameworks; it contains none of their code or documentation. Comparisons in the documentation are for
+orientation only.
+
 All other trademarks are the property of their respective owners.
 
 ## The Boot.gs name and logo

@@ -25,7 +25,8 @@ Great that you are here and you want to contribute to **Boot.gs**!
     - [Test Suite](#test-suite)
     - [README Translations](#readme-translations)
   - [Dependencies](#dependencies)
-  - [Roadmap](#roadmap)
+  - [Borrowing from other frameworks](#borrowing-from-other-frameworks)
+- [Roadmap](#roadmap)
   - [License](#license)
 
 <!-- TOC -->
@@ -299,6 +300,14 @@ runtime or development, needs a reason in the issue or pull request and must be:
 - [OpenSSF Scorecard](.github/workflows/scorecard.yml) runs weekly and on pushes to `main`, and reports supply-chain
   issues such as unpinned dependencies to code scanning.
 - Each GitHub release carries a CycloneDX SBOM of the runtime dependency tree.
+
+## Borrowing from other frameworks
+
+Boot.gs takes ideas and API naming conventions from frameworks such as Spring and NestJS. Ideas, behaviour and
+names may be reused; their source code, API documentation, guide text, diagrams and logos may not be copied into this
+repository. Write the code, comments, documentation and examples yourself. Do not use other projects' names or
+trademarks in package names, identifiers, test names or search keywords; mention them only where the documentation
+compares Boot.gs with them. See [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Roadmap
 

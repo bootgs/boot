@@ -322,7 +322,7 @@
       <td>Alias for <code>@Query()</code>.</td>
     </tr>
     <tr>
-      <td colspan="3" align="center"><b>Validation Decorators (Spring Boot style)</b></td>
+      <td colspan="3" align="center"><b>Validation Decorators</b></td>
     </tr>
     <tr>
       <td><code>@AssertFalse()</code></td>
