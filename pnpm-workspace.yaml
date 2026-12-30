@@ -1,0 +1,9 @@
+minimumReleaseAgeExclude:
+  - katex@0.19.5
+# pnpm settings (https://pnpm.io/settings). The repository is a single package.
+
+# Forced versions of transitive packages. Remove an entry once the parent package
+# depends on a patched version by itself.
+overrides:
+  # GHSA-238p-pmpm-9mq7 (low): @eslint/markdown > micromark-extension-math pins katex ^0.16.
+  katex: ^0.19.5
