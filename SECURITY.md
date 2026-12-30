@@ -104,7 +104,7 @@ pushes to `main` (or a manual run for an existing tag).
 **Software composition analysis (SCA).**
 [ci.yml](.github/workflows/ci.yml) runs on every pull request and on pushes to `main` and `develop`:
 
-- `npm audit --omit=dev --audit-level=high` — a high or critical vulnerability in a runtime dependency fails the
+- `pnpm audit --prod --audit-level=high` — a high or critical vulnerability in a runtime dependency fails the
   check and blocks merging;
 - the `licences` step — a runtime dependency outside the allow-list (`Apache-2.0`, `MIT`, `BSD-2-Clause`,
   `BSD-3-Clause`, `ISC`, `0BSD`) fails the check and always blocks merging.
