@@ -5,7 +5,7 @@ trigger: When you add a file under scripts/
 paths:
   - scripts/**
 enforced-by:
-  - pnpm run check:structure
+  - pnpm run code-health
   - pnpm run test:scripts
 ---
 

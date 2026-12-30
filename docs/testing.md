@@ -26,7 +26,7 @@ pnpm run test:mutation           # mutation testing of the changed lines, a minu
 - The `*.test.ts` files directly in `test/` are older feature-level tests; put new tests under `test/unit/` or
   `test/integration/`.
 
-`pnpm run check:structure` fails when a file under `test/unit/` or `test/integration/` does not carry the matching
+`pnpm run code-health` fails when a file under `test/unit/` or `test/integration/` does not carry the matching
 `.unit.test.ts` or `.integration.test.ts` suffix.
 
 ## Tests of the scripts

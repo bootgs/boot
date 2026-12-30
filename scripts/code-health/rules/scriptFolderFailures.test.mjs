@@ -19,7 +19,7 @@ function write(path, text = "") {
 }
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), "check-structure-"));
+  root = mkdtempSync(join(tmpdir(), "code-health-"));
 });
 
 afterEach(() => {
@@ -32,6 +32,7 @@ test("an empty repository has no failures", () => {
 
 test("accepts a script folder with a README and a script", () => {
   write("scripts/README.md");
+  write("scripts/REVIEW.md");
   write("scripts/check-thing/README.md");
   write("scripts/check-thing/main.mjs");
   write("scripts/check-thing/thing.config.mjs");

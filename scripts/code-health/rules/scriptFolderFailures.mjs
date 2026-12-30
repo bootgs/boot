@@ -2,8 +2,9 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Checks that every entry of `scripts/` is a folder with a `README.md` and a script, and that the
- * only `.mjs` files directly in such a folder are `main.mjs` and `*.config.mjs`.
+ * Checks that every entry of `scripts/` except its `README.md` and `REVIEW.md` is a folder with a
+ * `README.md` and a script, and that the only `.mjs` files directly in such a folder are `main.mjs`
+ * and `*.config.mjs`.
  *
  * @param   {string}   root - Absolute path of the repository root.
  * @returns {string[]} The failures found; empty when the rule holds.
@@ -16,7 +17,7 @@ export function scriptFolderFailures(root) {
   if (!existsSync(scripts)) return failures;
 
   for (const name of readdirSync(scripts)) {
-    if (name === "README.md" || name.startsWith(".")) continue;
+    if (name === "README.md" || name === "REVIEW.md" || name.startsWith(".")) continue;
 
     const path = join(scripts, name);
 

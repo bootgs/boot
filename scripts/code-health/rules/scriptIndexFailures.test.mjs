@@ -19,7 +19,7 @@ function write(path, text = "") {
 }
 
 beforeEach(() => {
-  root = mkdtempSync(join(tmpdir(), "check-structure-"));
+  root = mkdtempSync(join(tmpdir(), "code-health-"));
 });
 
 afterEach(() => {

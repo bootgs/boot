@@ -27,7 +27,7 @@ A protocol is a Markdown file in this folder that starts with a YAML header:
 | `enforced-by` | no       | The commands, hooks and CI jobs that check part of the items |
 
 The body is the `#` heading and a list of `- [ ]` items. Each item is one statement that is true or false.
-`pnpm run check:structure` checks the header, the items and that this page lists every protocol.
+`pnpm run code-health` checks the header, the items and that this page lists every protocol.
 
 In Claude Code a hook ([scripts/protocol-hint](../../scripts/protocol-hint/README.md)) shows the checklist of a
 protocol when the assistant is about to write a file that matches `paths`. A protocol without `paths`, and any

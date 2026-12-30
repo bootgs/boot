@@ -4,7 +4,7 @@ import { join } from "node:path";
 /**
  * Top-level folders whose paths are checked when a document names them in inline code.
  */
-const PATH_ROOTS = ["src", "test", "scripts", "docs", "config", ".github", ".husky"];
+const PATH_ROOTS = ["src", "test", "scripts", "docs", "config", ".github", ".claude"];
 
 /**
  * Lists the repository paths named in inline code that do not exist.

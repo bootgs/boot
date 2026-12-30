@@ -11,7 +11,7 @@ const TEXT = [
   "  - scripts/**",
   '  - "docs/*.md"',
   "enforced-by:",
-  "  - pnpm run check:structure",
+  "  - pnpm run code-health",
   "---",
   "",
   "# Add a script",
@@ -31,7 +31,7 @@ test("reads the name, the trigger, the paths and the body", () => {
 });
 
 test("does not take the items of another list for paths", () => {
-  assert.ok(!protocolOf("a.md", TEXT).paths.includes("pnpm run check:structure"));
+  assert.ok(!protocolOf("a.md", TEXT).paths.includes("pnpm run code-health"));
 });
 
 test("a protocol without paths matches no file", () => {

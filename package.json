@@ -9,7 +9,7 @@
     "NOTICE"
   ],
   "scripts": {
-    "prepare": "husky",
+    "prepare": "lefthook install --reset-hooks-path",
     "dev": "vitest",
     "type:check": "tsc -b --noEmit",
     "format": "prettier --check .",
@@ -22,8 +22,10 @@
     "test:cov": "vitest run --coverage",
     "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
     "test:mutation": "node scripts/mutate/main.mjs",
-    "check": "pnpm run type:check && pnpm run lint && pnpm run format && pnpm run check:structure && pnpm run docs:check-links && pnpm run docs:check-i18n && pnpm run test:scripts && pnpm test",
-    "check:structure": "node scripts/check-structure/main.mjs",
+    "check": "pnpm run type:check && pnpm run lint && pnpm run format && pnpm run code-health && pnpm run check:unused && pnpm run docs:check-links && pnpm run docs:check-i18n && pnpm run test:scripts && pnpm test",
+    "check:changed": "lefthook run changed --no-auto-install",
+    "check:unused": "knip",
+    "code-health": "node scripts/code-health/main.mjs",
     "build": "rm -rf dist/* && tsc -b --force && node scripts/fix-esm-specifiers/main.mjs dist",
     "docs:check-i18n": "node scripts/check-readme-translations/main.mjs",
     "docs:check-links": "node scripts/check-doc-links/main.mjs"
@@ -87,7 +89,8 @@
     "eslint-plugin-jsdoc": "^65.10.4",
     "eslint-plugin-security": "^4.2.1",
     "globals": "^17.15.1",
-    "husky": "^9.1.7",
+    "knip": "^6.59.0",
+    "lefthook": "^2.3.3",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.79.0",
