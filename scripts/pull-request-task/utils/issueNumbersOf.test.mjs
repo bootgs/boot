@@ -24,6 +24,18 @@ test("does not read the hint of the template or a number without a keyword", () 
   assert.deepEqual(issueNumbersOf("docs/notes", body), { linked: [], closing: [] });
 });
 
+test("reads around several comments, and nothing after a comment that is not closed", () => {
+  assert.deepEqual(issueNumbersOf("docs/notes", "<!-- a -->Closes #1<!-- Closes #2 -->\nRefs #3"), {
+    linked: [1, 3],
+    closing: [1]
+  });
+  assert.deepEqual(issueNumbersOf("docs/notes", "Refs #4 <!-- hint\nCloses #5"), {
+    linked: [4],
+    closing: []
+  });
+  assert.deepEqual(issueNumbersOf("docs/notes", "Closes #6 -->"), { linked: [6], closing: [6] });
+});
+
 test("does not read a longer word, another repository or a branch without a type", () => {
   assert.deepEqual(issueNumbersOf("docs/notes", "prefixes #5, Closes other/repo#6, Closes #x"), {
     linked: [],
