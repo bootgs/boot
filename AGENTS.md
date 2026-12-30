@@ -1,30 +1,41 @@
 # AGENTS.md
 
-Minimal instructions for AI assistants in this repository. What tooling already checks (TypeScript, ESLint,
-Prettier, Vitest, the CI workflows) is not repeated here: run the tools and rely on them.
-[CONTRIBUTING.md](CONTRIBUTING.md) is the source of truth for everything else.
+Entry point for AI assistants working in this repository. It holds the few rules that no tool checks and says
+where everything else is written down. Do not copy rules from the linked files into this one.
 
-- Use pnpm, never npm or yarn; the version is pinned in `packageManager`. pnpm does not hoist transitive packages,
-  so declare every package that `src`, `test`, `config` or `scripts` imports in `package.json`.
-- Code in `src/` runs in the Google Apps Script runtime, not in Node.js. Do not use Node.js APIs there; tests mock
-  Apps Script globals such as `ContentService`.
-- Before you report a change as done, run `pnpm run type:check`, `pnpm run lint`, `pnpm run format` and the tests
-  you touched with `pnpm exec vitest run <path>`. The full `pnpm test` takes about a minute; the pre-push hook
-  runs it.
-- Import repository code through the `src/...` alias; tests import the public API from `bootgs`. A file that uses
-  decorators or reads metadata starts with `import "reflect-metadata";`.
-- Unit tests mirror `src/` under `test/unit/<path>/<Name>/` as `<Name>.positive|negative|boundary.unit.test.ts`;
-  integration tests use `<Name>.<kind>.integration.test.ts` under `test/integration/`.
-- A new dependency needs a reason in the pull request, and a runtime dependency needs a licence from the CI
-  allow-list ([Dependencies](CONTRIBUTING.md#dependencies)).
-- `README.md` is the source for `docs/readme/README.<lang>.md`. Update the translations in the same change and run
-  `pnpm run docs:check-i18n`.
-- Branch from `develop` and open pull requests against it. Use Conventional Commits, because Release Please
-  derives the changelog and the version from them; do not edit `CHANGELOG.md` or `version` in `package.json`.
-- Sign off every commit (`git commit -s`) and add a `Co-Authored-By:` trailer naming the assistant
-  ([Tools and AI Assistance](docs/tools-and-ai.md)). Commit, push or open a pull request only when the maintainer
-  asks.
+Boot.gs (`bootgs` on npm) is a decorator-based framework for Google Apps Script. Code in `src/` runs in the Apps
+Script runtime, not in Node.js; Node.js only builds, lints and tests it.
+
+## Where to look
+
+| For                                                         | Read                                         |
+| :---------------------------------------------------------- | :------------------------------------------- |
+| Setup, workflow, commit format, sign-off, dependency policy | [CONTRIBUTING.md](CONTRIBUTING.md)           |
+| How the components in `src/` fit together                   | [docs/design.md](docs/design.md)             |
+| Where a test goes and how to write one                      | [docs/testing.md](docs/testing.md)           |
+| What each maintenance script does                           | [scripts/README.md](scripts/README.md)       |
+| Using the framework: decorators, responses, examples        | [docs/guide/](docs/guide/README.md)          |
+| Rules for AI-assisted contributions                         | [docs/tools-and-ai.md](docs/tools-and-ai.md) |
+| Reporting a vulnerability                                   | [SECURITY.md](SECURITY.md)                   |
+
+## Checks
+
+`pnpm run check` runs everything CI runs on the code: type check, ESLint, Prettier, the structure and
+documentation checks, and the tests. Run it before you report a change as done; while you work, run the single
+step you need (`pnpm run lint`, `pnpm exec vitest run <path>`). Rules that these tools enforce are not listed
+here: when a check fails, fix the cause instead of working around the check.
+
+## Rules no tool checks
+
+- Use pnpm, not npm or yarn, for installing and for running scripts.
+- When you change `README.md`, update the translations in `docs/readme/` in the same change. The translation
+  check compares structure, not prose.
+- Do not edit `CHANGELOG.md` or `version` in `package.json`; Release Please writes them.
+- A new dependency needs a reason in the pull request.
+- Add a `Co-Authored-By:` trailer naming the assistant to commits you write.
+- Commit, push or open a pull request only when the maintainer asks.
+- A new script goes into its own folder under `scripts/` with a short `README.md`, and gets a row in
+  [scripts/README.md](scripts/README.md).
 - **Licensing.** Do not reproduce code or text from other projects under a licence incompatible with Apache-2.0,
   including frameworks whose ideas this project borrows.
-- **Security.** Do not describe a vulnerability in a public issue, pull request, commit or comment; reports go
-  through the private channel in [SECURITY.md](SECURITY.md).
+- **Security.** Do not describe a vulnerability in a public issue, pull request, commit or comment.

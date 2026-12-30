@@ -20,8 +20,11 @@
     "test:unit": "vitest run test/unit",
     "test:integration": "vitest run test/integration",
     "test:cov": "vitest run --coverage",
-    "build": "rm -rf dist/* && tsc -b --force && node scripts/fix-esm-specifiers.mjs dist",
-    "docs:check-i18n": "node scripts/check-readme-translations.mjs"
+    "check": "pnpm run type:check && pnpm run lint && pnpm run format && pnpm run check:structure && pnpm run docs:check-links && pnpm run docs:check-i18n && pnpm test",
+    "check:structure": "node scripts/check-structure/check-structure.mjs",
+    "build": "rm -rf dist/* && tsc -b --force && node scripts/fix-esm-specifiers/fix-esm-specifiers.mjs dist",
+    "docs:check-i18n": "node scripts/check-readme-translations/check-readme-translations.mjs",
+    "docs:check-links": "node scripts/check-doc-links/check-doc-links.mjs"
   },
   "repository": {
     "type": "git",

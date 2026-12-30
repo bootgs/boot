@@ -42,7 +42,7 @@ The project is organized as follows:
 
 - [**`config/`**](config/) — Configuration files for build tools and environment.
 - [**`docs/`**](docs/) — Documentation and assets.
-- [**`scripts/`**](scripts/) — Utility scripts for maintenance and development.
+- [**`scripts/`**](scripts/README.md) — Maintenance scripts, one folder per script with a short `README.md`.
 - [**`src/`**](src/) — Source code of the framework.
 - [**`test/`**](test/) — Test suites mirroring the `src` structure.
 
@@ -87,17 +87,15 @@ How the components in `src/` fit together is described in [Design](docs/design.m
 ### Basic Development Workflow
 
 1. Hack, hack, hack.
-2. Ensure code quality:
+2. Run every check that CI runs on the code — type check, lint, formatting, structure and documentation checks,
+   and the [tests](#test-suite):
    ```bash
-   pnpm run lint
-   pnpm run format
+   pnpm run check
    ```
-3. Run [tests](#test-suite):
-   ```bash
-   pnpm run test
-   ```
-4. Commit your changes following the [Commit Message Guidelines](#commit-message-guidelines), sign them off
-   ([DCO](#developer-certificate-of-origin)) with `git commit -s` and create a Pull Request.
+   Each step also runs on its own: `pnpm run type:check`, `pnpm run lint`, `pnpm run format`, `pnpm test`.
+3. Commit your changes following the [Commit Message Guidelines](#commit-message-guidelines), sign them off
+   ([DCO](#developer-certificate-of-origin)) with `git commit -s` and create a Pull Request. The `commit-msg` git
+   hook and the `commits` job in CI check the message format.
 
 ### Commit Message Guidelines
 
@@ -241,7 +239,8 @@ see [Tools and AI Assistance](docs/tools-and-ai.md).
 
 ### Test Suite
 
-The project uses [Vitest](https://vitest.dev/) for testing.
+The project uses [Vitest](https://vitest.dev/) for testing. Where a test goes, how it is named and how to write one
+is described in [Testing](docs/testing.md).
 
 - **Run all tests**:
   ```bash

@@ -8,7 +8,7 @@
  *
  * Bundlers (Vite, Rollup, esbuild) accept both forms, so the Apps Script bundling is unaffected.
  *
- * Usage: `node scripts/fix-esm-specifiers.mjs [dir]` (default: `dist`).
+ * Usage: `node scripts/fix-esm-specifiers/fix-esm-specifiers.mjs [dir]` (default: `dist`).
  */
 
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
