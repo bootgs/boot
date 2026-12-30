@@ -29,6 +29,10 @@ test-results.json
 test-results/
 .vitest-reports/
 
+# Mutation testing (Stryker): sandbox and reports of `pnpm run test:mutation`
+.stryker-tmp/
+reports/
+
 # Various log files from package managers, build tools, and runtimes
 logs/
 *.log

@@ -60,6 +60,10 @@ jobs:
       - name: docs
         run: pnpm run docs:check-links && pnpm run docs:check-i18n
 
+      # Tests of the maintenance scripts in scripts/ (node:test, no coverage).
+      - name: test-scripts
+        run: pnpm run test:scripts
+
       - name: test
         run: pnpm run test:cov --coverage.reporter=text --coverage.reporter=lcov
 
@@ -111,7 +115,7 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: node scripts/check-commit-message/check-commit-message.mjs --range "$BASE_SHA..$HEAD_SHA"
+        run: node scripts/check-commit-message/main.mjs --range "$BASE_SHA..$HEAD_SHA"
 
   # Every file has copyright and licence information (REUSE.toml, LICENSES/).
   reuse:

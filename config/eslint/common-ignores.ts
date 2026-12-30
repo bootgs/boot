@@ -8,6 +8,9 @@ import type { Linter } from "eslint";
 const config: Linter.Config = {
   ignores: [
     "dist/*",
+    // Mutation testing (Stryker): sandbox and reports of `pnpm run test:mutation`.
+    ".stryker-tmp/*",
+    "reports/*",
     "pnpm-lock.yaml",
     "tsconfig*.json",
     "src/**/*.js",
