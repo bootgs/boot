@@ -13,7 +13,7 @@ Great that you are here and you want to contribute to **Boot.gs**!
   - [Development Setup](#development-setup)
     - [Requirements](#requirements)
       - [Node.js](#nodejs)
-      - [npm](#npm)
+      - [pnpm](#pnpm)
     - [Actual Setup](#actual-setup)
   - [Development Cycle](#development-cycle)
     - [Basic Development Workflow](#basic-development-workflow)
@@ -56,9 +56,10 @@ How the components in `src/` fit together is described in [Design](docs/design.m
 
 [Node.js](https://nodejs.org/en/) (latest LTS recommended) is required for development.
 
-#### npm
+#### pnpm
 
-[npm](https://www.npmjs.com/) is used for dependency management and scripts.
+[pnpm](https://pnpm.io/) is used for dependency management and scripts. The version is pinned in the
+`packageManager` field of `package.json`; `corepack enable` installs it for you.
 
 ### Actual Setup
 
@@ -74,11 +75,11 @@ How the components in `src/` fit together is described in [Design](docs/design.m
    ```
 4. **Install dependencies** from the lockfile:
    ```bash
-   npm ci
+   pnpm install --frozen-lockfile
    ```
 5. **Build the project**:
    ```bash
-   npm run build
+   pnpm run build
    ```
 
 ## Development Cycle
@@ -88,12 +89,12 @@ How the components in `src/` fit together is described in [Design](docs/design.m
 1. Hack, hack, hack.
 2. Ensure code quality:
    ```bash
-   npm run lint
-   npm run format
+   pnpm run lint
+   pnpm run format
    ```
 3. Run [tests](#test-suite):
    ```bash
-   npm run test
+   pnpm run test
    ```
 4. Commit your changes following the [Commit Message Guidelines](#commit-message-guidelines), sign them off
    ([DCO](#developer-certificate-of-origin)) with `git commit -s` and create a Pull Request.
@@ -244,11 +245,11 @@ The project uses [Vitest](https://vitest.dev/) for testing.
 
 - **Run all tests**:
   ```bash
-  npm run test
+  pnpm run test
   ```
 - **Watch mode**:
   ```bash
-  npm run dev
+  pnpm run dev
   ```
 
 ### README Translations
@@ -262,14 +263,16 @@ other translations are `README.<lang>.md`, English is `../../README.md`, root fi
 `../guide/<page>.md`. Check the result with:
 
 ```bash
-npm run docs:check-i18n
+pnpm run docs:check-i18n
 ```
 
 ## Dependencies
 
-**Obtaining.** Dependencies come from the npm registry. `package-lock.json` is committed and pins every direct and
-transitive version with its integrity hash; install with `npm ci`, which installs exactly what the lockfile says.
-Commit `package.json` and `package-lock.json` together whenever a dependency changes.
+**Obtaining.** Dependencies come from the npm registry. `pnpm-lock.yaml` is committed and pins every direct and
+transitive version with its integrity hash; install with `pnpm install --frozen-lockfile`, which installs exactly
+what the lockfile says. Commit `package.json` and `pnpm-lock.yaml` together whenever a dependency changes. pnpm does
+not hoist transitive packages, so every package imported in `src`, `test`, `config` or `scripts` must be declared in
+`package.json`.
 
 **Selecting.** Runtime dependencies are kept to a minimum. The published package currently depends on:
 
@@ -293,7 +296,7 @@ runtime or development, needs a reason in the issue or pull request and must be:
   `develop`. Minor and patch updates are grouped into one pull request per group (`dev-dependencies`,
   `production-dependencies`, `github-actions`); major versions are not proposed automatically and are upgraded by
   hand, one at a time.
-- CI runs `npm audit --omit=dev --audit-level=high` on every pull request and push to `main` and `develop`, so a
+- CI runs `pnpm audit --prod --audit-level=high` on every pull request and push to `main` and `develop`, so a
   known high or critical vulnerability in a runtime dependency fails the build.
 - GitHub Actions in workflows are pinned to full commit SHAs, with the version in a comment.
 - [OpenSSF Scorecard](.github/workflows/scorecard.yml) runs weekly and on pushes to `main`, and reports supply-chain

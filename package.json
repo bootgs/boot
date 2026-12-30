@@ -11,7 +11,7 @@
   "scripts": {
     "prepare": "husky",
     "dev": "vitest",
-    "type:check": "tsc --noEmit",
+    "type:check": "tsc -b --noEmit",
     "format": "prettier --check .",
     "format:fix": "prettier --write .",
     "lint": "eslint .",
@@ -19,7 +19,7 @@
     "test": "vitest run",
     "test:unit": "vitest run test/unit",
     "test:integration": "vitest run test/integration",
-    "test:cov": "npx vitest run --coverage",
+    "test:cov": "vitest run --coverage",
     "build": "rm -rf dist/* && tsc -b --force && node scripts/fix-esm-specifiers.mjs dist",
     "docs:check-i18n": "node scripts/check-readme-translations.mjs"
   },
@@ -44,6 +44,7 @@
   },
   "license": "Apache-2.0",
   "type": "module",
+  "packageManager": "pnpm@11.23.0",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -67,20 +68,23 @@
     }
   ],
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@eslint/json": "^0.14.0",
     "@eslint/markdown": "^7.5.1",
-    "@stylistic/eslint-plugin": "^6.0.1",
-    "@types/google-apps-script": "^2.0.8",
-    "@types/node": "^25.0.9",
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "@types/google-apps-script": "^2.0.19",
+    "@types/node": "^25.9.13",
     "@vitest/coverage-v8": "^4.1.12",
-    "eslint": "^9.39.2",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-jsdoc": "^62.5.2",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-jsdoc": "^62.9.0",
     "eslint-plugin-security": "^4.2.1",
+    "globals": "^14.0.0",
     "husky": "^9.1.7",
-    "prettier": "^3.8.0",
+    "prettier": "^3.10.3",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.53.0",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
     "vitest": "^4.1.12"
   },
   "engines": {
@@ -89,8 +93,5 @@
   "dependencies": {
     "apps-script-utils": "^2.1.1",
     "reflect-metadata": "^0.2.2"
-  },
-  "allowScripts": {
-    "fsevents@2.3.3": true
   }
 }

@@ -3,14 +3,14 @@
 #### Prerequisites
 
 - Node.js (latest LTS recommended)
-- npm (installed with Node.js)
+- pnpm (version pinned in `package.json`; `corepack enable` installs it)
 
 #### Installation
 
 Install project dependencies using:
 
 ```bash
-npm install
+pnpm install
 ```
 
 #### Build
@@ -18,15 +18,15 @@ npm install
 The project uses the TypeScript compiler (`tsc`) for building. To compile the source code:
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 The output will be located in the `dist` directory.
 
 #### Code Quality
 
-- **Formatting**: Uses Prettier. Run `npm run format` to format the codebase.
-- **Linting**: Uses ESLint. Run `npm run lint` to check for and fix linting issues.
+- **Formatting**: Uses Prettier. Run `pnpm run format` to format the codebase.
+- **Linting**: Uses ESLint. Run `pnpm run lint` to check for and fix linting issues.
 
 ---
 
@@ -40,9 +40,9 @@ setup file.
 
 #### Running Tests
 
-- **All tests**: `npm run test`
-- **Watch mode**: `npm run dev`
-- **Specific test file**: `npx vitest run path/to/test.ts`
+- **All tests**: `pnpm run test`
+- **Watch mode**: `pnpm run dev`
+- **Specific test file**: `pnpm exec vitest run path/to/test.ts`
 
 #### Adding New Tests
 

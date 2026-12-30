@@ -17,7 +17,7 @@
  * Those wrapper lines are skipped when looking for the note, and the headings
  * inside them still count, since they stay `##`/`###` lines of their own.
  *
- * Usage: npm run docs:check-i18n
+ * Usage: pnpm run docs:check-i18n
  */
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

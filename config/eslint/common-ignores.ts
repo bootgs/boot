@@ -8,7 +8,7 @@ import type { Linter } from "eslint";
 const config: Linter.Config = {
   ignores: [
     "dist/*",
-    "package-lock.json",
+    "pnpm-lock.yaml",
     "tsconfig*.json",
     "src/**/*.js",
     // Triggers catastrophic backtracking in @eslint/markdown's GFM table

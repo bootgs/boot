@@ -175,16 +175,22 @@ export class ResponseBuilder {
    * @private
    */
   private mapToGasMimeType(mimeType: ContentMimeType): GoogleAppsScript.Content.MimeType {
+    // ATOM, RSS and XML are served by the Content Service guide, but are missing from the
+    // MimeType reference and from @types/google-apps-script >= 2.0.16: read them as optional
+    // and fall back to TEXT when the runtime does not provide them.
+    const gas: typeof ContentService.MimeType &
+      Partial<Record<"ATOM" | "RSS" | "XML", GoogleAppsScript.Content.MimeType>> =
+      ContentService.MimeType;
     const map: Partial<Record<ContentMimeType, GoogleAppsScript.Content.MimeType>> = {
-      [ContentMimeType.ATOM]: ContentService.MimeType.ATOM,
+      [ContentMimeType.ATOM]: gas.ATOM,
       [ContentMimeType.CSV]: ContentService.MimeType.CSV,
       [ContentMimeType.ICAL]: ContentService.MimeType.ICAL,
       [ContentMimeType.JAVASCRIPT]: ContentService.MimeType.JAVASCRIPT,
       [ContentMimeType.JSON]: ContentService.MimeType.JSON,
-      [ContentMimeType.RSS]: ContentService.MimeType.RSS,
+      [ContentMimeType.RSS]: gas.RSS,
       [ContentMimeType.TEXT]: ContentService.MimeType.TEXT,
       [ContentMimeType.VCARD]: ContentService.MimeType.VCARD,
-      [ContentMimeType.XML]: ContentService.MimeType.XML
+      [ContentMimeType.XML]: gas.XML
     };
 
     return map[mimeType] || ContentService.MimeType.TEXT;
