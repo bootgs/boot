@@ -1,0 +1,41 @@
+# Testing
+
+The project is tested with [Vitest](https://vitest.dev/). Tests run in Node.js, while the library itself runs in
+the Google Apps Script runtime, so a test supplies the Apps Script globals it needs.
+
+## Commands
+
+```bash
+pnpm test                        # all tests, about a minute
+pnpm run test:unit               # test/unit only
+pnpm run test:integration        # test/integration only
+pnpm exec vitest run <path>      # one file or folder
+pnpm run dev                     # watch mode
+pnpm run test:cov                # with a coverage report
+```
+
+## Where a test goes
+
+- `test/unit/` mirrors `src/`. A unit usually has its own folder with one file per kind of case:
+  `<Name>.positive.unit.test.ts`, `<Name>.negative.unit.test.ts`, `<Name>.boundary.unit.test.ts`. A file for one
+  topic of a larger unit is named after the topic, for example `ResponseBuilder.mimeTypes.unit.test.ts`.
+- `test/integration/` holds tests that run several components together, named
+  `<Name>.<kind>.integration.test.ts`.
+- The `*.test.ts` files directly in `test/` are older feature-level tests; put new tests under `test/unit/` or
+  `test/integration/`.
+
+`pnpm run check:structure` fails when a file under `test/unit/` or `test/integration/` does not carry the matching
+`.unit.test.ts` or `.integration.test.ts` suffix.
+
+## Writing a test
+
+- Import the code under test through the `src/...` alias (`import { Router } from "src/service"`), not through a
+  relative path. Code inside `src/` itself uses relative imports.
+- A test that declares decorated classes or reads metadata starts with `import "reflect-metadata";`.
+- Apps Script globals such as `ContentService` and `HtmlService` do not exist in Node.js. Stub the ones a test
+  needs with `vi.stubGlobal(...)`, as `test/unit/service/ResponseBuilder/` does.
+- `describe`, `it` and `expect` are available as globals, and most files also import them from `vitest`; either
+  form works.
+
+The ESLint rules `@typescript-eslint/no-explicit-any` and `@typescript-eslint/no-unused-vars` are off under
+`test/`.

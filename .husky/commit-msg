@@ -1,0 +1,3 @@
+#!/bin/bash
+
+node ./scripts/check-commit-message/check-commit-message.mjs "$1"
