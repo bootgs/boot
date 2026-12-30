@@ -1,0 +1,22 @@
+---
+name: Commit
+description: Steps for a commit that passes the hooks and the CI jobs.
+trigger: When the maintainer asks for a commit
+enforced-by:
+  - commit-msg hook
+  - CI job commits
+  - CI job sign-off
+---
+
+# Commit
+
+- [ ] The maintainer asked for the commit.
+- [ ] The branch starts from `develop` and is not `develop` or `main`.
+- [ ] The header follows [Commit Message Guidelines](../../CONTRIBUTING.md#commit-message-guidelines):
+      `<type>(<scope>): <description>`, imperative, no period at the end.
+- [ ] The commit is signed off with `git commit -s`
+      ([DCO](../../CONTRIBUTING.md#developer-certificate-of-origin)).
+- [ ] A commit an assistant wrote carries a `Co-Authored-By:` trailer naming the assistant.
+- [ ] `CHANGELOG.md` and `version` in `package.json` are not in the commit; Release Please writes them.
+- [ ] No secret, credential or personal data is in the commit.
+- [ ] The message does not describe a vulnerability ([SECURITY.md](../../SECURITY.md)).
