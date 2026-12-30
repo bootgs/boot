@@ -33,8 +33,12 @@ not listed here: when a check fails, fix the cause instead of working around the
 ## Protocols
 
 Work that has steps has a protocol: a checklist with a trigger in [docs/protocols/](docs/protocols/README.md).
-Before you change code, commit, open a pull request, add a dependency, change `README.md`, add a script, add a skill or handle
-a vulnerability, read the matching protocol and go through every item.
+Before you start a task, change code, commit, open a pull request, release, add a dependency, change `README.md`, add a
+script, add a skill, add a rule, change a check or handle a vulnerability, read the matching protocol and go
+through every item.
+
+Work follows one path: an issue on the board, `pnpm run task:start <issue>`, commits on the branch of the issue, a
+pull request into `develop` that names the issue, and a release from `develop` into `main`.
 
 ## Rules that always apply
 

@@ -13,6 +13,7 @@ is listed in `constants/rules.mjs`:
 | `script-tests`   | a function in a subfolder of a script has a `<function>.test.mjs` file next to it                                                               |
 | `protocols`      | every protocol in `docs/protocols/` has a valid header, a checklist and a row in [the index](../../docs/protocols/README.md)                    |
 | `skills`         | a skill is `.agents/skills/<name>/SKILL.md` with a link in `.claude/skills/`; a skill of `skills-lock.json` is present and in `.prettierignore` |
+| `agent-rules`    | `AGENTS.md` has the section "Rules that always apply" with seven items at most ([Add a rule](../../docs/protocols/add-rule.md))                 |
 
 ```bash
 pnpm run code-health                          # every rule

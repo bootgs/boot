@@ -19,6 +19,12 @@ output:
 
 pre-commit:
   commands:
+    # A change is committed on the branch of its task: `pnpm run task:start <issue>` makes it.
+    branch:
+      run: >-
+        case "$(git branch --show-current)" in
+        develop|main) echo "Do not commit on develop or main: pnpm run task:start <issue> makes the branch of a task."; exit 1;;
+        esac
     eslint:
       glob: "*.{js,mjs,cjs,ts,json,md}"
       run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
@@ -30,7 +36,7 @@ pre-commit:
       glob: &typescript ["src/**", "test/**", "config/**", "*.config.ts", "tsconfig.json"]
       run: pnpm run type:check
     code-health:
-      glob: &health ["scripts/**", "test/**", "docs/protocols/**"]
+      glob: &health ["scripts/**", "test/**", "docs/protocols/**", "AGENTS.md"]
       run: pnpm run code-health
     docs-links:
       glob: &docs ["*.md", "package.json"]
@@ -52,8 +58,11 @@ pre-commit:
         || { echo "actionlint is not installed, skipped; the CI job workflows runs it"; exit 0; };
         actionlint {staged_files}
     audit:
-      glob: ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+      glob: &packages ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
       run: pnpm audit --audit-level=high
+    licences:
+      glob: *packages
+      run: pnpm run check:licences
 
 commit-msg:
   commands:
