@@ -18,5 +18,7 @@ enforced-by:
       ([DCO](../../CONTRIBUTING.md#developer-certificate-of-origin)).
 - [ ] A commit an assistant wrote carries a `Co-Authored-By:` trailer naming the assistant.
 - [ ] `CHANGELOG.md` and `version` in `package.json` are not in the commit; Release Please writes them.
+- [ ] Files were added by name, not with `git add -A` or `git add .`, and `git show --stat` lists only the files of
+      this change: another session can have unfinished work in the same working tree.
 - [ ] No secret, credential or personal data is in the commit.
 - [ ] The message does not describe a vulnerability ([SECURITY.md](../../SECURITY.md)).
