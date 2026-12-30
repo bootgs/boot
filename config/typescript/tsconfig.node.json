@@ -32,7 +32,14 @@
      * List of folders to include type definitions from.
      * @see https://www.typescriptlang.org/tsconfig#typeRoots
      */
-    "typeRoots": ["../../node_modules/@types", "../types"]
+    "typeRoots": ["../../node_modules/@types", "../types"],
+
+    /**
+     * Type packages included in the global scope. TypeScript 6 no longer includes every
+     * package from 'typeRoots' by default.
+     * @see https://www.typescriptlang.org/tsconfig#types
+     */
+    "types": ["google-apps-script", "node"]
   },
 
   /**

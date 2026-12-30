@@ -11,12 +11,6 @@
     "allowImportingTsExtensions": true,
 
     /**
-     * Base directory to resolve non-relative module names.
-     * @see https://www.typescriptlang.org/tsconfig#baseUrl
-     */
-    "baseUrl": "../../src",
-
-    /**
      * Emit design-type metadata for decorated declarations in source files.
      * @see https://www.typescriptlang.org/tsconfig#emitDecoratorMetadata
      */
@@ -89,11 +83,11 @@
     "noUnusedParameters": false,
 
     /**
-     * A series of entries which re-map imports to lookup locations relative to the 'baseUrl'.
+     * A series of entries which re-map imports to lookup locations relative to this file.
      * @see https://www.typescriptlang.org/tsconfig#paths
      */
     "paths": {
-      "src/*": ["./*"]
+      "src/*": ["../../src/*"]
     },
 
     /**
