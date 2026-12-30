@@ -1,0 +1,8 @@
+# Commits that only move or reformat code. `git blame` skips them on GitHub, and locally after:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# Add the full hash of a commit here after it is merged; a hash that a rebase or a squash replaced
+# is ignored without an error.
+
+# chore(scripts): test the scripts, check names in docs, add mutation testing
+# (every script moved to scripts/<name>/main.mjs and utils/)
+e8423c5d6a7d58e99afd75cfddc44246c0c855d2

@@ -1,4 +1,4 @@
-import { type ViteUserConfig } from "vitest/config";
+import { configDefaults, type ViteUserConfig } from "vitest/config";
 import { BuildOptions } from "../types";
 
 /**
@@ -11,6 +11,8 @@ import { BuildOptions } from "../types";
 export const testConfig = (_options: BuildOptions): ViteUserConfig["test"] => {
   return {
     globals: true,
+    // The tests of the maintenance scripts use node:test and run with `pnpm run test:scripts`.
+    exclude: [...configDefaults.exclude, "scripts/**"],
     server: {
       deps: {
         inline: ["apps-script-utils"]

@@ -7,3 +7,13 @@ minimumReleaseAgeExclude:
 overrides:
   # GHSA-238p-pmpm-9mq7 (low): @eslint/markdown > micromark-extension-math pins katex ^0.16.
   katex: ^0.19.5
+  # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 (moderate): @stryker-mutator/core pins minimatch ^10.
+  "@stryker-mutator/core>minimatch": ^11.0.30
+  # GHSA-q8mj-m7cp-5q26, GHSA-x5fp-wj9c-mxmx, GHSA-4mjr-xmp4-gh2g, GHSA-6pq8-jhm2-2vcw (moderate):
+  # @stryker-mutator/core > typed-rest-client resolves qs below 6.16.1.
+  qs: ^6.16.1
+
+# Install scripts of dependencies run only when allowed here. lefthook's own script installs the git
+# hooks, which the `prepare` script of package.json does already.
+allowBuilds:
+  lefthook: false

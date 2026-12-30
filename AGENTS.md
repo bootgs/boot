@@ -16,20 +16,24 @@ Script runtime, not in Node.js; Node.js only builds, lints and tests it.
 | Where a test goes and how to write one                      | [docs/testing.md](docs/testing.md)           |
 | What each maintenance script does                           | [scripts/README.md](scripts/README.md)       |
 | Using the framework: decorators, responses, examples        | [docs/guide/](docs/guide/README.md)          |
+| Procedures an assistant loads when a task needs them        | [.agents/skills/](.agents/skills/)           |
 | Rules for AI-assisted contributions                         | [docs/tools-and-ai.md](docs/tools-and-ai.md) |
+| What a review flags and what it leaves alone                | [REVIEW.md](REVIEW.md)                       |
+| Which check runs for which files, at a commit and a push    | [lefthook.yml](lefthook.yml)                 |
 | Reporting a vulnerability                                   | [SECURITY.md](SECURITY.md)                   |
 
 ## Checks
 
-`pnpm run check` runs everything CI runs on the code: type check, ESLint, Prettier, the structure and
-documentation checks, and the tests. Run it before you report a change as done; while you work, run the single
-step you need (`pnpm run lint`, `pnpm exec vitest run <path>`). Rules that these tools enforce are not listed
-here: when a check fails, fix the cause instead of working around the check.
+`pnpm run check` runs everything CI runs on the code: type check, ESLint, Prettier, `code-health`, the unused-code
+and documentation checks, and the tests. Run it before you report a change as done. While you work,
+`pnpm run check:changed` runs only the checks that belong to the files you changed; the git hooks run the same
+checks at a commit, and in Claude Code a hook runs them when you finish a turn. Rules that these tools enforce are
+not listed here: when a check fails, fix the cause instead of working around the check.
 
 ## Protocols
 
 Work that has steps has a protocol: a checklist with a trigger in [docs/protocols/](docs/protocols/README.md).
-Before you change code, commit, open a pull request, add a dependency, change `README.md`, add a script or handle
+Before you change code, commit, open a pull request, add a dependency, change `README.md`, add a script, add a skill or handle
 a vulnerability, read the matching protocol and go through every item.
 
 ## Rules that always apply

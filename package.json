@@ -9,7 +9,7 @@
     "NOTICE"
   ],
   "scripts": {
-    "prepare": "husky",
+    "prepare": "lefthook install --reset-hooks-path",
     "dev": "vitest",
     "type:check": "tsc -b --noEmit",
     "format": "prettier --check .",
@@ -20,11 +20,15 @@
     "test:unit": "vitest run test/unit",
     "test:integration": "vitest run test/integration",
     "test:cov": "vitest run --coverage",
-    "check": "pnpm run type:check && pnpm run lint && pnpm run format && pnpm run check:structure && pnpm run docs:check-links && pnpm run docs:check-i18n && pnpm test",
-    "check:structure": "node scripts/check-structure/check-structure.mjs",
-    "build": "rm -rf dist/* && tsc -b --force && node scripts/fix-esm-specifiers/fix-esm-specifiers.mjs dist",
-    "docs:check-i18n": "node scripts/check-readme-translations/check-readme-translations.mjs",
-    "docs:check-links": "node scripts/check-doc-links/check-doc-links.mjs"
+    "test:scripts": "node --test \"scripts/**/*.test.mjs\"",
+    "test:mutation": "node scripts/mutate/main.mjs",
+    "check": "pnpm run type:check && pnpm run lint && pnpm run format && pnpm run code-health && pnpm run check:unused && pnpm run docs:check-links && pnpm run docs:check-i18n && pnpm run test:scripts && pnpm test",
+    "check:changed": "lefthook run changed --no-auto-install",
+    "check:unused": "knip",
+    "code-health": "node scripts/code-health/main.mjs",
+    "build": "rm -rf dist/* && tsc -b --force && node scripts/fix-esm-specifiers/main.mjs dist",
+    "docs:check-i18n": "node scripts/check-readme-translations/main.mjs",
+    "docs:check-links": "node scripts/check-doc-links/main.mjs"
   },
   "repository": {
     "type": "git",
@@ -74,6 +78,8 @@
     "@eslint/js": "^10.0.1",
     "@eslint/json": "^2.1.2",
     "@eslint/markdown": "^9.1.0",
+    "@stryker-mutator/core": "^10.3.0",
+    "@stryker-mutator/vitest-runner": "^10.3.0",
     "@stylistic/eslint-plugin": "^6.1.2",
     "@types/google-apps-script": "^2.0.19",
     "@types/node": "^25.9.13",
@@ -83,7 +89,8 @@
     "eslint-plugin-jsdoc": "^65.10.4",
     "eslint-plugin-security": "^4.2.1",
     "globals": "^17.15.1",
-    "husky": "^9.1.7",
+    "knip": "^6.59.0",
+    "lefthook": "^2.3.3",
     "prettier": "^3.10.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.79.0",

@@ -37,3 +37,6 @@ CODE_OF_CONDUCT.md
 **/output.css
 .eslintcache
 .stylelintcache!/.prettierignore
+
+# Ignore skills installed from other repositories (skills-lock.json); their files are copies
+.agents/skills/create-pr/

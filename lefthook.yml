@@ -1,0 +1,102 @@
+# Git hooks and the checks of changed files (https://lefthook.dev).
+# `pnpm install` installs the hooks (the `prepare` script runs `lefthook install`).
+#
+# A command names the files it is about with `glob` and runs only when a file of the change matches.
+# This file is the one place that says which check belongs to which files:
+#
+#   pre-commit   the files of the commit; fixes what a tool can fix and stages the fix
+#   commit-msg   the commit message
+#   pre-push     the checks that take about a minute
+#   changed      the files that differ from HEAD, new files included; fixes nothing.
+#                Run it with `pnpm run check:changed`; the assistant hook scripts/stop-check runs it too.
+#
+# `pnpm run check` and CI run every check on every file and are the final word.
+
+output:
+  - execution_out
+  - failure
+  - summary
+
+pre-commit:
+  commands:
+    eslint:
+      glob: "*.{js,mjs,cjs,ts,json,md}"
+      run: pnpm exec eslint --fix --no-warn-ignored {staged_files}
+      stage_fixed: true
+    prettier:
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    type-check:
+      glob: &typescript ["src/**", "test/**", "config/**", "*.config.ts", "tsconfig.json"]
+      run: pnpm run type:check
+    code-health:
+      glob: &health ["scripts/**", "test/**", "docs/protocols/**"]
+      run: pnpm run code-health
+    docs-links:
+      glob: &docs ["*.md", "package.json"]
+      run: pnpm run docs:check-links
+    docs-i18n:
+      glob: &readme ["README.md", "docs/readme/**", "package.json"]
+      run: pnpm run docs:check-i18n
+    test-scripts:
+      glob: &scripts ["scripts/**"]
+      run: pnpm run test:scripts
+    unused:
+      glob: &unused ["src/**", "test/**", "config/**", "scripts/**", "package.json", "knip.jsonc"]
+      run: pnpm run check:unused
+    workflows:
+      glob: &workflows [".github/workflows/*.{yml,yaml}"]
+      # actionlint is a separate program (https://github.com/rhysd/actionlint). CI always runs it.
+      run: >-
+        command -v actionlint >/dev/null
+        || { echo "actionlint is not installed, skipped; the CI job workflows runs it"; exit 0; };
+        actionlint {staged_files}
+    audit:
+      glob: ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+      run: pnpm audit --audit-level=high
+
+commit-msg:
+  commands:
+    message:
+      run: node scripts/check-commit-message/main.mjs {1}
+
+pre-push:
+  commands:
+    type-check:
+      run: pnpm run type:check
+    test-scripts:
+      run: pnpm run test:scripts
+    test:
+      run: pnpm test
+    audit:
+      run: pnpm audit --audit-level=high
+
+changed:
+  files: git diff --name-only HEAD && git ls-files --others --exclude-standard
+  commands:
+    eslint:
+      glob: "*.{js,mjs,cjs,ts,json,md}"
+      run: pnpm exec eslint --no-warn-ignored {files}
+    prettier:
+      run: pnpm exec prettier --check --ignore-unknown {files}
+    type-check:
+      glob: *typescript
+      run: pnpm run type:check
+    code-health:
+      glob: *health
+      run: pnpm run code-health
+    docs-links:
+      glob: *docs
+      run: pnpm run docs:check-links
+    docs-i18n:
+      glob: *readme
+      run: pnpm run docs:check-i18n
+    test-scripts:
+      glob: *scripts
+      run: pnpm run test:scripts
+    unused:
+      glob: *unused
+      run: pnpm run check:unused
+    test-related:
+      glob: ["src/**/*.ts", "test/**/*.ts"]
+      run: pnpm exec vitest related --run {files}

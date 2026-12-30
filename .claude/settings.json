@@ -1,0 +1,54 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(git show *)",
+      "Bash(pnpm run check)",
+      "Bash(pnpm run check:changed)",
+      "Bash(pnpm run check:unused)",
+      "Bash(pnpm run code-health *)",
+      "Bash(pnpm run type:check)",
+      "Bash(pnpm run lint)",
+      "Bash(pnpm run format)",
+      "Bash(pnpm run docs:check-links)",
+      "Bash(pnpm run docs:check-i18n)",
+      "Bash(pnpm run test:scripts)",
+      "Bash(pnpm run test:unit)",
+      "Bash(pnpm run test:integration)",
+      "Bash(pnpm test)",
+      "Bash(pnpm exec vitest run *)",
+      "Bash(pnpm run build)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/protocol-hint/main.mjs\" 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/stop-check/main.mjs\"",
+            "timeout": 180,
+            "statusMessage": "Checking the changed files..."
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true
+  }
+}

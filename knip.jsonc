@@ -1,0 +1,16 @@
+// Knip finds files, exports and dependencies that nothing uses (https://knip.dev).
+// Run it with `pnpm run check:unused`.
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  // What starts a program: the library entry (from package.json), the maintenance scripts, their
+  // tests, and the configuration that a script passes to a tool by path.
+  "entry": ["scripts/*/main.mjs", "scripts/**/*.test.mjs", "scripts/*/*.config.mjs"],
+  "project": ["src/**/*.ts", "test/**/*.ts", "config/**/*.ts", "scripts/**/*.mjs"],
+  // The Stryker configuration names its test runner as a string.
+  "ignoreDependencies": ["@stryker-mutator/vitest-runner"],
+  // The public API has aliases on purpose (`SheetController` and `SheetsController`).
+  "rules": { "duplicates": "off" },
+  // Known finding, to be decided by the maintainer: nothing imports this factory, and the package
+  // entry does not export it. Remove the entry when the file is used, exported or deleted.
+  "ignoreIssues": { "src/repository/createMethodDecorator.ts": ["exports", "types"] }
+}

@@ -12,6 +12,7 @@ omission. Protocols do not repeat the documents they link to.
 | [Add a dependency](add-dependency.md)             | Before you add or upgrade a package in package.json |
 | [Change the README](change-readme.md)             | When you change README.md                           |
 | [Add a script](add-script.md)                     | When you add a file under scripts/                  |
+| [Add a skill](add-skill.md)                       | When you add or change a file under .agents/skills/ |
 | [Handle a vulnerability](report-vulnerability.md) | When you find or are told about a vulnerability     |
 
 ## Format
@@ -27,4 +28,7 @@ A protocol is a Markdown file in this folder that starts with a YAML header:
 | `enforced-by` | no       | The commands, hooks and CI jobs that check part of the items |
 
 The body is the `#` heading and a list of `- [ ]` items. Each item is one statement that is true or false.
-`pnpm run check:structure` checks the header, the items and that this page lists every protocol.
+`pnpm run code-health` checks the header, the items and that this page lists every protocol.
+
+In Claude Code the hook [protocol-hint](../../scripts/protocol-hint/README.md) shows a protocol when the
+assistant is about to write a file that matches `paths`.

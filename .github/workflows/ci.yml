@@ -52,13 +52,21 @@ jobs:
       - name: format
         run: pnpm run format
 
-      # Layout rules: test file suffixes, one folder with a README per script (scripts/check-structure).
-      - name: structure
-        run: pnpm run check:structure
+      # Layout rules: test file suffixes, one folder with a README per script (scripts/code-health).
+      - name: code-health
+        run: pnpm run code-health
+
+      # No file, export or dependency that nothing uses (knip.jsonc).
+      - name: unused
+        run: pnpm run check:unused
 
       # Relative links in Markdown files resolve; README translations are in sync with README.md.
       - name: docs
         run: pnpm run docs:check-links && pnpm run docs:check-i18n
+
+      # Tests of the maintenance scripts in scripts/ (node:test, no coverage).
+      - name: test-scripts
+        run: pnpm run test:scripts
 
       - name: test
         run: pnpm run test:cov --coverage.reporter=text --coverage.reporter=lcov
@@ -111,7 +119,23 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: node scripts/check-commit-message/check-commit-message.mjs --range "$BASE_SHA..$HEAD_SHA"
+        run: node scripts/check-commit-message/main.mjs --range "$BASE_SHA..$HEAD_SHA"
+
+  # The workflow files are valid (https://github.com/rhysd/actionlint).
+  workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: actionlint
+        uses: docker://rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 # 1.7.12
+        with:
+          args: -color
 
   # Every file has copyright and licence information (REUSE.toml, LICENSES/).
   reuse:

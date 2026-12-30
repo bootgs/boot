@@ -12,6 +12,8 @@ pnpm run test:integration        # test/integration only
 pnpm exec vitest run <path>      # one file or folder
 pnpm run dev                     # watch mode
 pnpm run test:cov                # with a coverage report
+pnpm run test:scripts            # tests of the scripts in scripts/
+pnpm run test:mutation           # mutation testing of the changed lines, a minute or more
 ```
 
 ## Where a test goes
@@ -24,8 +26,19 @@ pnpm run test:cov                # with a coverage report
 - The `*.test.ts` files directly in `test/` are older feature-level tests; put new tests under `test/unit/` or
   `test/integration/`.
 
-`pnpm run check:structure` fails when a file under `test/unit/` or `test/integration/` does not carry the matching
+`pnpm run code-health` fails when a file under `test/unit/` or `test/integration/` does not carry the matching
 `.unit.test.ts` or `.integration.test.ts` suffix.
+
+## Tests of the scripts
+
+The tests of a script function are next to it, in `<function>.test.mjs`, and use the Node.js test runner, not
+Vitest. `pnpm run test:scripts` runs them. The layout is in [scripts/README.md](../scripts/README.md).
+
+## Mutation testing
+
+`pnpm run test:mutation` changes the lines of `src/` that the branch changed and lists the changes that no test
+noticed; see [scripts/mutate](../scripts/mutate/README.md). Run it by hand before a pull request that changes
+logic.
 
 ## Writing a test
 
