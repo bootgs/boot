@@ -12,6 +12,9 @@
  * - Every `.mjs` file under `scripts/` except a test (`*.test.mjs`) declares one function at most.
  * - A relative import in a script resolves inside the folder of that script: a script uses no code
  *   of another script or of the project.
+ * - `scripts/README.md` links the `README.md` of every script folder.
+ * - A `.mjs` file in a subfolder of a script that declares a function has a `<function>.test.mjs`
+ *   file next to it.
  * - Every protocol in `docs/protocols/` starts with a YAML header that has `name`, `description` and
  *   `trigger` and no unknown field, has a `#` heading equal to `name`, holds at least one `- [ ]`
  *   item, and is linked from `docs/protocols/README.md`.
@@ -22,6 +25,8 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { protocolFailures } from "./rules/protocolFailures.mjs";
 import { scriptFileFailures } from "./rules/scriptFileFailures.mjs";
+import { scriptIndexFailures } from "./rules/scriptIndexFailures.mjs";
+import { scriptTestFailures } from "./rules/scriptTestFailures.mjs";
 import { scriptImportFailures } from "./rules/scriptImportFailures.mjs";
 import { scriptFolderFailures } from "./rules/scriptFolderFailures.mjs";
 import { testNameFailures } from "./rules/testNameFailures.mjs";
@@ -39,6 +44,8 @@ function main() {
     ...scriptFolderFailures(ROOT),
     ...scriptFileFailures(ROOT),
     ...scriptImportFailures(ROOT),
+    ...scriptIndexFailures(ROOT),
+    ...scriptTestFailures(ROOT),
     ...protocolFailures(ROOT)
   ];
 
