@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
@@ -33,6 +33,16 @@ test("lists Markdown files and skips the ignored folders", () => {
   write("node_modules/pkg/README.md");
   write("CHANGELOG.md");
   write("notes.txt");
+
+  assert.deepEqual(markdownUnder(root).sort(), [
+    join(root, "docs", "design.md"),
+    join(root, "docs", "guide", "My Page.md")
+  ]);
+});
+
+test("does not follow a link to a folder or to a file", () => {
+  symlinkSync("docs", join(root, "linked"));
+  symlinkSync("design.md", join(root, "docs", "again.md"));
 
   assert.deepEqual(markdownUnder(root).sort(), [
     join(root, "docs", "design.md"),

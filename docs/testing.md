@@ -31,18 +31,14 @@ pnpm run test:mutation           # mutation testing of the changed lines, a minu
 
 ## Tests of the scripts
 
-A script in `scripts/` keeps every function in a file of its own under a subfolder such as `utils/`, and its
-entry file `main.mjs` runs `main` only when it is started as a program; the layout is in
-[scripts/README.md](../scripts/README.md). The tests of a function are next to it, in `<function>.test.mjs`, and
-use the Node.js test runner (`node:test`, `node:assert/strict`), not Vitest, so that a script and its tests need no
-installed package. `pnpm run test:scripts` runs them; they are part of `pnpm run check`.
+The tests of a script function are next to it, in `<function>.test.mjs`, and use the Node.js test runner, not
+Vitest. `pnpm run test:scripts` runs them. The layout is in [scripts/README.md](../scripts/README.md).
 
 ## Mutation testing
 
-Coverage says which lines the tests execute; mutation testing says which changes of behaviour they notice.
-`pnpm run test:mutation` mutates the lines of `src/` that the branch changed and lists the mutants that no test
-failed on; see [scripts/mutate](../scripts/mutate/README.md). It is slow and fails nothing, so run it by hand
-before a pull request that changes logic.
+`pnpm run test:mutation` changes the lines of `src/` that the branch changed and lists the changes that no test
+noticed; see [scripts/mutate](../scripts/mutate/README.md). Run it by hand before a pull request that changes
+logic.
 
 ## Writing a test
 

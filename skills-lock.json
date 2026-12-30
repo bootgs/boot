@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "create-pr": {
+      "commit": "c2dc48d08d3b8857311a6ac07a80587d5b486c6f",
+      "computedHash": "667b78be6dda3a70678abc8eb6ef420d941a6f444ba1ef55df12c27ad5da34d8",
+      "skillPath": "skills/create-pr/SKILL.md",
+      "source": "MaksymStoianov/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

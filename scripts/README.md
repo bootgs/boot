@@ -15,9 +15,8 @@ scripts/<name>/
   constants/              values that several files share
 ```
 
-A folder may group its functions under another name where that says more, as `rules/` does in `code-health`.
-A script is a small self-contained helper: it imports nothing from another script or from the code of the project,
-so a helper that two scripts need is written in each of them. `pnpm run test:scripts` runs the tests.
+A script imports nothing from another script or from the code of the project. `pnpm run test:scripts` runs the
+tests.
 
 | Script                                                             | Purpose                                                         | Run by                          |
 | :----------------------------------------------------------------- | :-------------------------------------------------------------- | :------------------------------ |

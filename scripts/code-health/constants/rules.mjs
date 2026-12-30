@@ -4,6 +4,7 @@ import { scriptFolderFailures } from "../rules/scriptFolderFailures.mjs";
 import { scriptImportFailures } from "../rules/scriptImportFailures.mjs";
 import { scriptIndexFailures } from "../rules/scriptIndexFailures.mjs";
 import { scriptTestFailures } from "../rules/scriptTestFailures.mjs";
+import { skillFailures } from "../rules/skillFailures.mjs";
 import { testNameFailures } from "../rules/testNameFailures.mjs";
 
 /**
@@ -45,5 +46,10 @@ export const RULES = [
     id: "protocols",
     check: protocolFailures,
     summary: "a protocol has a valid header, a checklist and a row in the index"
+  },
+  {
+    id: "skills",
+    check: skillFailures,
+    summary: "a skill is a folder in .agents/skills/ with a SKILL.md and a link in .claude/skills/"
   }
 ];

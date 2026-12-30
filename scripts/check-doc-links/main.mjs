@@ -22,10 +22,11 @@
  *
  * Usage: pnpm run docs:check-links
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { brokenLinksOf } from "./utils/brokenLinksOf.mjs";
+import { isInstalledSkill } from "./utils/isInstalledSkill.mjs";
 import { isUserDoc } from "./utils/isUserDoc.mjs";
 import { markdownUnder } from "./utils/markdownUnder.mjs";
 import { missingPathsOf } from "./utils/missingPathsOf.mjs";
@@ -42,10 +43,17 @@ function main() {
   const scripts = Object.keys(
     JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).scripts ?? {}
   );
+  const lock = join(ROOT, "skills-lock.json");
+  const installed = existsSync(lock)
+    ? Object.keys(JSON.parse(readFileSync(lock, "utf8")).skills ?? {})
+    : [];
   const failures = [];
 
   for (const file of markdownUnder(ROOT)) {
     const where = relative(ROOT, file);
+
+    if (isInstalledSkill(where, installed)) continue;
+
     const text = readFileSync(file, "utf8");
 
     for (const target of brokenLinksOf(text, dirname(file))) {
