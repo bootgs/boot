@@ -25,10 +25,12 @@
     "check": "pnpm run type:check && pnpm run lint && pnpm run format && pnpm run code-health && pnpm run check:unused && pnpm run docs:check-links && pnpm run docs:check-i18n && pnpm run test:scripts && pnpm test",
     "check:changed": "lefthook run changed --no-auto-install",
     "check:unused": "knip",
+    "check:licences": "pnpm dlx license-checker-rseidelsohn@5.0.1 --production --excludePrivatePackages --summary --onlyAllow \"Apache-2.0;MIT;BSD-2-Clause;BSD-3-Clause;ISC;0BSD\"",
     "code-health": "node scripts/code-health/main.mjs",
     "build": "rm -rf dist/* && tsc -b --force && node scripts/fix-esm-specifiers/main.mjs dist",
     "docs:check-i18n": "node scripts/check-readme-translations/main.mjs",
-    "docs:check-links": "node scripts/check-doc-links/main.mjs"
+    "docs:check-links": "node scripts/check-doc-links/main.mjs",
+    "task:start": "node scripts/start-task/main.mjs"
   },
   "repository": {
     "type": "git",

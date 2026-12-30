@@ -2,7 +2,10 @@
 name: Commit
 description: Steps for a commit that passes the hooks and the CI jobs.
 trigger: When the maintainer asks for a commit
+commands:
+  - git commit
 enforced-by:
+  - pre-commit hook
   - commit-msg hook
   - CI job commits
   - CI job sign-off
@@ -11,7 +14,8 @@ enforced-by:
 # Commit
 
 - [ ] The maintainer asked for the commit.
-- [ ] The branch starts from `develop` and is not `develop` or `main`.
+- [ ] The branch is the branch of the task ([Start a task](start-task.md)): it starts from `develop` and is not
+      `develop` or `main`.
 - [ ] The header follows [Commit Message Guidelines](../../CONTRIBUTING.md#commit-message-guidelines):
       `<type>(<scope>): <description>`, imperative, no period at the end.
 - [ ] The commit is signed off with `git commit -s`

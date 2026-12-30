@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const REQUIRED_FIELDS = ["name", "description", "trigger"];
-const KNOWN_FIELDS = [...REQUIRED_FIELDS, "paths", "enforced-by"];
+const KNOWN_FIELDS = [...REQUIRED_FIELDS, "paths", "commands", "enforced-by"];
 
 /**
  * Checks the header, the heading, the checklist and the index row of every protocol.

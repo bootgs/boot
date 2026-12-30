@@ -86,16 +86,23 @@ How the components in `src/` fit together is described in [Design](docs/design.m
 
 ### Basic Development Workflow
 
-1. Hack, hack, hack.
-2. Run every check that CI runs on the code — type check, lint, formatting, structure and documentation checks,
+1. Pick or open an [issue](https://github.com/bootgs/boot/issues): every change belongs to one. Start the work
+   with `pnpm run task:start <issue>`. It makes the branch `<type>/<issue>-<slug>` from `develop` and moves the
+   issue to "In Progress" on the [board](https://github.com/orgs/bootgs/projects/1). Without the GitHub CLI, make
+   such a branch from `develop` by hand.
+2. Hack, hack, hack.
+3. Run every check that CI runs on the code — type check, lint, formatting, structure and documentation checks,
    and the [tests](#test-suite):
    ```bash
    pnpm run check
    ```
    Each step also runs on its own: `pnpm run type:check`, `pnpm run lint`, `pnpm run format`, `pnpm test`.
-3. Commit your changes following the [Commit Message Guidelines](#commit-message-guidelines), sign them off
+4. Commit your changes following the [Commit Message Guidelines](#commit-message-guidelines), sign them off
    ([DCO](#developer-certificate-of-origin)) with `git commit -s` and create a Pull Request. The `commit-msg` git
    hook and the `commits` job in CI check the message format.
+5. Open the pull request into `develop` and write `Closes #<issue>` in its description, or `Refs #<issue>` when
+   work on the issue remains. The `linked-issue` job in CI checks both; the merge closes the issue and the board
+   moves it to "Done".
 
 ### Commit Message Guidelines
 

@@ -1,3 +1,4 @@
+import { agentRuleFailures } from "../rules/agentRuleFailures.mjs";
 import { protocolFailures } from "../rules/protocolFailures.mjs";
 import { scriptFileFailures } from "../rules/scriptFileFailures.mjs";
 import { scriptFolderFailures } from "../rules/scriptFolderFailures.mjs";
@@ -51,5 +52,10 @@ export const RULES = [
     id: "skills",
     check: skillFailures,
     summary: "a skill is a folder in .agents/skills/ with a SKILL.md and a link in .claude/skills/"
+  },
+  {
+    id: "agent-rules",
+    check: agentRuleFailures,
+    summary: "the list of rules in AGENTS.md that no tool checks has seven items at most"
   }
 ];
